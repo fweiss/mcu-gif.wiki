@@ -11,4 +11,9 @@ The image data is then given as a two-dimensional array of indexes.
 An index applies to the global or local color table and is 8 bits.
 The color table is an array of 32 bit RGB colors with maximum size of 256.
 
+``gd_read_image_descriptor`` + ``gd_read_image_data``
+
+providing ``gd_image_descriptor`` and ``gd_index_t[]``
+
+internally a gd_string_t is an array of gd-index_t
 
