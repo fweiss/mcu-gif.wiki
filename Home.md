@@ -17,3 +17,15 @@ providing ``gd_image_descriptor`` and ``gd_index_t[]``
 
 internally a gd_string_t is an array of gd-index_t
 
+## String table for decode
+- gd_string_table, it has a table, ``strings`` , pointer to array of gd_index
+- it is initialized in ``gd_string_table_init``
+
+## forward
+logical screen descriptor.size of global color table, actually 2^(N+!)
+image descriptor.size of local color table
+image data[0] lzw minimum code size
+
+initialize code table:
+- a code for each color in the color table
+- 
