@@ -17,3 +17,9 @@ This processes each subblock and unpackes the variable bit-length codes.
 Each unpacked code is passed to this function. It performs the LZW decompression and outputs
 indexes to the output buffer.
 
+## ``gd_string_*`` functions
+These functions manage the string table used for decompreessing the image.
+- ``gd_string_table_init`` sets up a new staring table
+- ``gd_string_table_at`` looks up an existing entry
+- ``gd_staring_table_add`` adds a new entry
+
