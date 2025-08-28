@@ -1,4 +1,4 @@
-### ``void gd_read_image_data(gd_main_t *main, gd_index_t *output, size_t capacity``
+### ``void gd_read_image_data(gd_main_t *main, gd_index_t *output, size_t capacity)``
 This is the API that reads the image data from the stream that was set in main.
 - creates a ``gd_image_block_t image_block`` and sets the output buffer
 - calls the internal ``gd_image_block_read(main, &image_block)``
