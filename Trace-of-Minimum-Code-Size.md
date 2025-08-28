@@ -1,3 +1,26 @@
+## ``void gd_read_image_data(gd_main_t *main, gd_index_t *output, size_t capacity``
+This is the API that reads the image data from the stream that was set in main.
+- creates a ``gd_image_block_t image_block`` and sets the output buffer
+- calls th internal ``gd_image_block_read(main, &image_block)``
+- before return set the next block type to ``GD_BLOCK_TRAILER``
+
+## ``void gd_image_block_read(gd_main_t *main, gd_image_block_t *image_block)``
+The image data block always follows the image descriptor block (and the optional color table block).
+It reads the image data block as follows:
+- read the first byte whic is the LZW Minimum Code Size
+- initializes ``image_block``
+- loops to read the subblocks by calling ``gd_image_subblock_unpack``
+
+The minimum code size is processed as follows:
+- sets ``image_block.minumumCodeSize``.
+- sets ``image_block.code_bits`` to ``minumumCodeSize + 1``
+- sets ``image_block.code_mask``
+
+## ``void gd_image_subblock_unpack(gd_image_block_t *block, uint8_t *subblock, uint8_t count)``
+
+
+
+
 It is read from the input stream by ``gd_image_block_read`` from the first byte of the image block.
 It is read into ``image_block.minumumCodeSize``.
 It is also copied into ``image_block.code_bits`` and image_block.code_mask, but note
