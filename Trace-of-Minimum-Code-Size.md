@@ -15,4 +15,13 @@ an item needs to be added to the code table. The expand algorithm determines tha
 - the code table is intialized to hold entries
 - when a new string is added the string table size increases and the code size incereases
 
+The code size changes when ``gd_string_table_add`` is called and it increases the table size past the next power of two.
+Currently this is checked at the end of ``gd_image_code_expand``, and the ``expand->codeSize`` is incremented.
+
+How does this get to ``gd_image_subblock_unpack``?
+
+In there, ``block->codeMask`` and ``block->codeBits`` are used to unpack the code stream.
+These are set by ``gd_code_size`` from time to time.
+The gate is a comparison of ``block->expand_codes.codeSize``. I think that's how code size updates
+are conveyed from the lower layers.
 
