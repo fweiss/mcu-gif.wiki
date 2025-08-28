@@ -5,11 +5,12 @@ This is the API that reads the image data from the stream that was set in main.
 - before return sets the next block type to ``GD_BLOCK_TRAILER``
 
 ### ``void gd_image_block_read(gd_main_t *main, gd_image_block_t *image_block)``
-The image data block always follows the image descriptor block (and the optional color table block).
-It reads the image data block as follows:
-- read the first byte whic is the LZW Minimum Code Size
+This reads the image data block as follows:
+- reads the first byte whic is the LZW Minimum Code Size
 - initializes ``image_block``
-- loops to read the subblocks by calling ``gd_image_subblock_unpack``
+- loops to read each of the subblocks by calling ``gd_image_subblock_unpack``
+
+> The image data block always follows the image descriptor block (and the optional color table block).
 
 The minimum code size is processed as follows:
 - sets ``image_block.minumumCodeSize``.
@@ -22,12 +23,22 @@ The minimum code size is processed as follows:
 > The ``codeBits`` refects the additional code ize needed to include the CEAR and END control codes.
 
 ### ``void gd_image_subblock_unpack(gd_image_block_t *block, uint8_t *subblock, uint8_t count)``
-This loops of the ``count`` packed bytes in ``subblock`` unpacking to codes.
+This loops over the ``count`` packed bytes in ``subblock`` unpacking to codes.
 Each unpacked code is sent to ``gd_image_code_expand``.
 
 At this point, the ``codeBits`` and ``codeMask`` come into play for unpacking the image subblock data.
 
+## ``void gd_image_code_expand(gd_expand_codes_t *expand, uint16_t extract)``
+This is the inner loop of the decoder which takes the unpacked codes and expands them to indexes into the color table.
 
+It uses:
+- a code table
+
+Each time the index into the code table passes a power of two, the ``codeBits`` for the unpacker needs to be incremented.
+This poses a data structure problem:
+- the ``codeBits`` are in the ``gd_image_block_t`` structure
+- the codes that detects the event only has access to the ``gd_expand_codes_t`` structure
+ 
 
 
 It is read from the input stream by ``gd_image_block_read`` from the first byte of the image block.
