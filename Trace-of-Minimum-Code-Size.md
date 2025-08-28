@@ -13,8 +13,13 @@ It reads the image data block as follows:
 
 The minimum code size is processed as follows:
 - sets ``image_block.minumumCodeSize``.
-- sets ``image_block.code_bits`` to ``minumumCodeSize + 1``
-- sets ``image_block.code_mask``
+- sets ``image_block.codeBits`` to ``minumumCodeSize + 1``
+- sets ``image_block.codeMask``
+
+> This roughly duplicates ``gd_code_size(gd_image_block_t *block, uint8_t codeSize)``
+> and should be merged.
+
+> The ``codeBits`` refects the additional code ize needed to include the CEAR and END control codes.
 
 ### ``void gd_image_subblock_unpack(gd_image_block_t *block, uint8_t *subblock, uint8_t count)``
 This loops of the ``count`` packed bytes in ``subblock`` unpacking to codes.
