@@ -38,9 +38,9 @@ It uses:
 Each time the index into the code table passes a power of two, the ``codeBits`` for the unpacker needs to be incremented.
 This poses a data structure problem:
 - the ``codeBits`` are in the ``gd_image_block_t`` structure
-- the codes that detects the event only has access to the ``gd_expand_codes_t`` structure
+- the function that detects the event only has access to the ``gd_expand_codes_t`` structure
  
-
+## old
 
 It is read from the input stream by ``gd_image_block_read`` from the first byte of the image block.
 It is read into ``image_block.minumumCodeSize``.
