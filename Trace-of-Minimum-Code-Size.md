@@ -39,6 +39,12 @@ Each time the index into the code table passes a power of two, the ``codeBits`` 
 This poses a data structure problem:
 - the ``codeBits`` are in the ``gd_image_block_t`` structure
 - the function that detects the event only has access to the ``gd_expand_codes_t`` structure
+
+> Here's an idea for a simpler pattern: pass an additional parameter, ``uint6_t *newCodeBits`` to ``gd_image_code_expand``.
+> It is normally zero. When a detection occurs, set it to the new code bit size.
+> In ``gd_image_subblock_unpack``, right after the call to ``gd_image_code_expand``, check if that variable was set
+> to non-zero. If so, use its value to update the code bits in ``gd_image_subblock_unpack``, and set it to zero.
+> this avoids the janky communication via ``gd_expand_codes_t`` to ``codeSize`` (I think).
  
 ## old
 
