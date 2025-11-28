@@ -1,13 +1,13 @@
 At the API level, there is a nextBlockType value which indicates the next processing step to decode the input stream.
 This fits well with the block structure of a GIF98 file.
 There is a corresponding API function for each of the block types.
-The bulk of the decoding is processed by the ``gd_read_image_data`` function i response to the block type ``GD_BLOCK_IMAGE_DATA``.
+The bulk of the decoding is processed by the ``gd_read_image_data`` function in response to the block type ``GD_BLOCK_IMAGE_DATA``.
 
 The Image Data Block has the structure ``MS*T`` where
-- M is the LZW Minimum Code Size
-- S is a data subblock
-- * indicates there are zero or more data subblocks
-- T indicates the end of the data subblocks
+- ``M`` is the LZW Minimum Code Size
+- ``S`` is a data subblock
+- ``*`` indicates there are zero or more data subblocks
+- ``T`` indicates the end of the data subblocks
 The ``gd_read_image_data`` function reads and processed the Image Data Block, outputting to an index stream.
 
 The data subblock is made of two layered structures:
