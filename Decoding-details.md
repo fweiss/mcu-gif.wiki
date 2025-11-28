@@ -3,6 +3,7 @@ This fits well with the block structure of a GIF98 file.
 There is a corresponding API function for each of the block types.
 The bulk of the decoding is processed by the ``gd_read_image_data`` function in response to the block type ``GD_BLOCK_IMAGE_DATA``.
 
+# Image Data Block
 The Image Data Block has the structure ``MS*T`` where
 - ``M`` is the LZW Minimum Code Size
 - ``S`` is a data subblock
@@ -18,6 +19,17 @@ Important to note that
 - "index" is an fixed-length index into the color table, the result of which is an RGB pixel
 - "code" is variable-length index into the "code table", the result of which is a sequence of one or more indexes
 
+## Unpacking a "code"
+An Image Subbock is unpacked into codes with a shift register in software.
+- it is 16 bits long
+- on one end, data from the subblock can be shifted in 8 bits at a time
+- on the other end, a variable number of bits can be shifted out
+- a counter "ondeck" indicates the number of bits currently held
+- another counter indicate the number of bits to be shifted out, which can change
 
+> explain endianness in the stream
+
+## Decompressing codes to indexes
+TBD
 
 
