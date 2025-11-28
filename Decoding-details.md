@@ -20,7 +20,7 @@ Important to note that
 - "code" is variable-length index into the "code table", the result of which is a sequence of one or more indexes
 
 ## Unpacking a "code"
-An Image Subbock is unpacked into codes with a shift register in software.
+An Image Subbock is unpacked into codes with a software shift register.
 - it is 16 bits long
 - on one end, data from the subblock can be shifted in 8 bits at a time
 - on the other end, a variable number of bits can be shifted out
@@ -29,7 +29,15 @@ An Image Subbock is unpacked into codes with a shift register in software.
 
 > explain endianness in the stream
 
+> explain what happens when the input stream ends
+
+> explain how the number of bits shifted out changes
+
 ## Decompressing codes to indexes
-TBD
+A stream of "codes" are transformed into a stream of "indexes".
+As would be expected, one "code" can be transformed into one or more "indexes".
+- a "code table" maps a code to a sequence of indexes
+
+
 
 
