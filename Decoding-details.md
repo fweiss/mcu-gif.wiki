@@ -9,6 +9,7 @@ The Image Data Block has the structure ``MS*T`` where
 - ``S`` is a data subblock
 - ``*`` indicates there are zero or more data subblocks
 - ``T`` indicates the end of the data subblocks
+
 The ``gd_read_image_data`` function reads and processed the Image Data Block, outputting to an index stream.
 
 The data subblock is made of two layered structures:
