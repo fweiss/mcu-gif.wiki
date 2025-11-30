@@ -22,17 +22,23 @@ Important to note that
 
 ## Unpacking a "code"
 An Image Subbock is unpacked into codes with a software shift register.
-- it is 16 bits long
-- on one end, data from the subblock can be shifted in 8 bits at a time
-- on the other end, a variable number of bits can be shifted out
-- a counter "ondeck" indicates the number of bits currently held
+- a **code** is 16 bits long
+- on one end, data from the **subblock** can be shifted in 8 bits at a time
+- on the other end, a variable number of bits of **code** can be shifted out
+- a counter **ondeck** indicates the number of bits currently held
 - another counter indicate the number of bits to be shifted out, which can change
 
-> explain endianness in the stream
+### Endianess
+The stream is little-endian, as illustrated as follows:
+
+(not read) n-1, ..., 0 (beginning)
+
+### Number of bit shifted out
+The number of bits in a **code** can change during the course of upacking.
+- initally based on the minimum code bites in the **Image Data Block**.
+- increased by one every time the code table changes
 
 > explain what happens when the input stream ends
-
-> explain how the number of bits shifted out changes
 
 ## Decompressing codes to indexes
 A stream of "codes" are transformed into a stream of "indexes".
